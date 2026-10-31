@@ -99,3 +99,11 @@ Anyone can be called on during the presentation.
 - Report drafted: Nov 7.
 - Report due: Mon Nov 9, 7:30am, on Canvas.
 - Presentation: the week of Nov 9-14.
+
+## 8. File naming
+
+- Lowercase, no spaces. Use `_` between parts and `-` inside a part (e.g. `read-committed`). No `final` or `v2` suffixes, use git.
+- Cases: `cases/<anomaly>_<level>.md`, e.g. `dirty-read_read-committed.md`.
+- Screenshots: `screenshots/<anomaly>_<level>_<n>.png`, with `n` as a two-digit step order (`01`, `02`, ...) matching the step in the case's timeline.
+- Report files: `report/<owner-or-section>.typ`. Images used only by the report go in `images/`, logos in `images/logos/`.
+- Use the same anomaly and level names everywhere: `dirty-read`, `non-repeatable-read`, `phantom-read`; `read-uncommitted`, `read-committed`, `repeatable-read`, `serializable`.
