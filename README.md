@@ -118,13 +118,7 @@ docker compose down -v && docker compose up -d
 
 ## Running a case
 
-1. Reset the database.
-2. Copy `cases/TEMPLATE.md` to `cases/<name>.md`.
-3. Write your prediction first, before you run anything.
-4. In both T1 and T2, set the isolation level **before** `START TRANSACTION`:
-   `SET SESSION TRANSACTION ISOLATION LEVEL ...;`
-5. Run the steps in the order from your table. Write down what each session sees.
-6. Take screenshots into `screenshots/` and link them from your case file.
+See the case workflow in [CONTRIBUTING.md](CONTRIBUTING.md#2-workflow-for-every-case).
 
 ## Troubleshooting
 
@@ -140,19 +134,10 @@ docker compose down -v && docker compose up -d
 
 ## Who owns what
 
-| Part | Owner |
-|------|-------|
-| Dirty read | |
-| Non-repeatable read | |
-| Phantom read | |
-| 4 lock experiments | |
-| Report assembly | |
+See the roles in [CONTRIBUTING.md](CONTRIBUTING.md#3-roles).
 
 ## Repo rules
 
-- Pull before you start working.
-- Make small commits.
-- Only edit your own files.
-- Once the schema and seed are agreed, freeze them.
-- The group writes the schema and the transaction scripts. Nobody hands them out.
-- Declare any AI use in the report.
+See the rules in [CONTRIBUTING.md](CONTRIBUTING.md#6-rules).
+
+Working on your part? See [CONTRIBUTING.md](CONTRIBUTING.md).
