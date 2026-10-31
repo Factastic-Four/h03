@@ -1,0 +1,13 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: h03-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: h03
+    ports:
+      - "3307:3306" # 3307 on the host avoids clashing with a local MySQL
+    volumes:
+      # Fedora/Podman with SELinux: the mount needs a :Z suffix, i.e.
+      #   - ./sql/init:/docker-entrypoint-initdb.d:Z
+      - ./sql/init:/docker-entrypoint-initdb.d
