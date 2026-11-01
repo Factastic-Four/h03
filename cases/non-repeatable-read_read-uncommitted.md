@@ -41,4 +41,4 @@ If T2 were to view the payment amount, and T1 were to update the amount, then T2
 
 ## Screenshots
 
-![T1 step 2](../screenshots/non-repeatable-read_read-uncommit.png)
+![T1 step 2](../screenshots/non-repeatable-read_read-uncommited.png)
