@@ -31,6 +31,7 @@ If T2 were to view the payment amount, and T1 were to update the amount, then T2
 | 6    |    | `SELECT amount FROM payment WHERE payment_id = 1;` |
 | 7    | `COMMIT;` |  |
 | 8    |    | `SELECT amount FROM payment WHERE payment_id = 1;` |
+| 9    |    | `COMMIT;` |
 
 ## Result
 
