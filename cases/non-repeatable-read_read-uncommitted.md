@@ -1,0 +1,44 @@
+# Case: non-repeatable-read-read-uncommitted
+
+## Owner
+
+Karl Deejay Q. Omandac
+
+## Starting data
+
+`payment` table (MySQL 8.0.46, InnoDB), reset with `sql/reset.sql` before the run. The row that matters is `payment_id = 1` (customer 1, staff 1, `amount = 100.00`, 2026-01-05 10:15:00).
+
+## Prediction before running
+
+If T2 were to view the payment amount, and T1 were to update the amount, then T2 will be able to see the change immediately even if T1 was not committed yet and T2 were to query for it again, making it a non-repeatable read.
+
+## Setup
+
+- Isolation level T1: READ UNCOMMITTED
+- Isolation level T2: READ UNCOMMITTED
+- Set the level BEFORE `START TRANSACTION` in both sessions.
+- Confirm in both sessions with `SELECT @@transaction_isolation;`, which should give `READ-UNCOMMITTED`.
+
+## Interleaving
+
+| Time | T1 | T2 |
+|------|----|----|
+| 1    | `SET SESSION TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;` | `SET SESSION TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;` |
+| 2 | `SELECT @@transaction_isolation;` | `SELECT @@transaction_isolation;` |
+| 3    | `START TRANSACTION;` | `START TRANSACTION;` |
+| 4    |    | `SELECT amount FROM payment WHERE payment_id = 1;` |
+| 5 | `UPDATE payment SET amount = 90.0 WHERE payment_id = 1;` |  |
+| 6    |    | `SELECT amount FROM payment WHERE payment_id = 1;` |
+| 7    | `COMMIT;` |  |
+| 8    |    | `SELECT amount FROM payment WHERE payment_id = 1;` |
+
+## Result
+
+- What T1 saw: At time 4, `amount = 100.00`. After time 5, `amount = 90.00`, even before `COMMIT` was executed
+- What T2 saw: At time 5, `amount = 100.00` was changed to `amount = 90.00`.
+- Anomaly occurred? (yes / no): Yes
+- Matched prediction? (yes / no, and why): Yes, since the level of isolation was `READ-UNCOMMITED`, then everyone will be able to see the change, even if the one changing it has yet to commit it for everyone to see.
+
+## Screenshots
+
+![T1 step 2](../screenshots/non-repeatable-read_read-uncommit.png)
