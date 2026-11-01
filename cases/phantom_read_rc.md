@@ -46,4 +46,4 @@ before the run. `payment_id = 11` does not exist yet.
 
 ## Screenshots
 
-![ME](../screenshots/phantom_read_rc_1.png)
+![Phantom read occurs after T2 commits](../screenshots/phantom_read_rc_1.png)

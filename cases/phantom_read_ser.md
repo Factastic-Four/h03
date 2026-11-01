@@ -40,11 +40,11 @@ T1 will block T2's insertion operation because SERIALIZABLE will allow T1 to loc
 
 ## Result
 
-- What T1 saw:
-- What T2 saw:
-- Anomaly occurred? (yes / no):
-- Matched prediction? (yes / no, and why):
+- What T1 saw: Nothing special. No phantom read occured. When T1 did the initial query at time 4, it locked the table from T2 to edit.
+- What T2 saw: When T2 attempted to insert the row at time 5, it got locked and ended up waiting for T1 to commit or abort its transaction so it would unlock the table.
+- Anomaly occurred? (yes / no): No
+- Matched prediction? (yes / no, and why): Yes, T2 got locked after T1 did its query and only proceeded with its transaction after T1 committed. It was able to emulate a serializable schedule.
 
 ## Screenshots
 
-![ME](../screenshots/dirty_read_SER_1.png)
+![T2 got locked for 17.48s until T1 committed; blocking a phantom read](../screenshots/phantom_read_ser_1.png)

@@ -40,11 +40,11 @@ T1 will not see the phantom row because REPEATABLE READ takes a snapshot at T1's
 
 ## Result
 
-- What T1 saw:
-- What T2 saw:
-- Anomaly occurred? (yes / no):
-- Matched prediction? (yes / no, and why):
+- What T1 saw: From time 4 to 8, before T1 committed, T1 only sees 2 rows even after T2 committed at time 7. T1 only saw 3 rows after it committed at time 9.
+- What T2 saw: Nothing special. Transaction was committed.
+- Anomaly occurred? (yes / no): Yes
+- Matched prediction? (yes / no, and why): No, I did not account for the snapshot refreshing after T1 commits. The reason why T1 did not see the extra row even after T2 committed was because it was stuck at the same snapshot until T1 itself was the one to commit.
 
 ## Screenshots
 
-![ME](../screenshots/phantom_read_rr_1.png)
+![Phantom read occurs after T1 commits, T2 still affected the table.](../screenshots/phantom_read_rr_1.png)

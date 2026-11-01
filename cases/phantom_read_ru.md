@@ -40,11 +40,11 @@ Confirmed in both sessions with `SELECT @@transaction_isolation;` -> READ-UNCOMM
 
 ## Result
 
-- What T1 saw:
-- What T2 saw:
-- Anomaly occurred? (yes / no):
-- Matched prediction? (yes / no, and why):
+- What T1 saw: T1 saw 2 rows a time 4 but saw 3 from time 6 to 8 after T2 did transaction and haven't committed  at time 5.
+- What T2 saw: Nothing special. Transaction was committed, but table was affected even before that.
+- Anomaly occurred? (yes / no): Yes
+- Matched prediction? (yes / no, and why): Yes, phantom read occured right after T2 did transaction and haven;tat time 5, just as predicted because of the nature of Read Uncommitted
 
 ## Screenshots
 
-![ME](../screenshots/phantom_read_ru_1.png)
+![T1 got the phantom read immediately after T2 performed the transaction before committing.](../screenshots/phantom_read_ru_1.png)
