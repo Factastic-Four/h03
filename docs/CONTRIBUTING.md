@@ -56,7 +56,7 @@ Owner: ____
 
 ### Lock experiments owner (4 experiments, one per isolation level)
 
-Owner: ____
+Owner: Nathan P. Trinidad
 
 - **What you run:** use `SELECT ... FOR UPDATE`, `FOR SHARE` and `LOCK TABLES` to prevent an anomaly.
 - **Record:** what blocks, for how long, and any lock wait timeout. If you can, cause a deliberate deadlock and record it.
