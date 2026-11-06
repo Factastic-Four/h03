@@ -42,8 +42,8 @@ T1 will not see the phantom row because REPEATABLE READ takes a snapshot at T1's
 
 - What T1 saw: From time 4 to 8, before T1 committed, T1 only sees 2 rows even after T2 committed at time 7. T1 only saw 3 rows after it committed at time 9.
 - What T2 saw: Nothing special. Transaction was committed.
-- Anomaly occurred? (yes / no): Yes
-- Matched prediction? (yes / no, and why): No, I did not account for the snapshot refreshing after T1 commits. The reason why T1 did not see the extra row even after T2 committed was because it was stuck at the same snapshot until T1 itself was the one to commit.
+- Anomaly occurred? (yes / no): No
+- Matched prediction? (yes / no, and why): Yes. At Time 8, T1 only sees 2 rows after T2 has comitted, meaning no phantom rows occured. The only time T1 sees 3 rows is after it commits at Time 10. 
 
 ## Screenshots
 
