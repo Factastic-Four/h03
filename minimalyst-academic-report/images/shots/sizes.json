@@ -1,0 +1,432 @@
+{
+ "dirty-read_read-committed_01.png": {
+  "width": 662,
+  "height": 1767,
+  "adv": 8.0
+ },
+ "dirty-read_read-committed_01_T1.png": {
+  "width": 662,
+  "height": 1001,
+  "adv": 8.0
+ },
+ "dirty-read_read-committed_01_T2.png": {
+  "width": 662,
+  "height": 766,
+  "adv": 8.0
+ },
+ "dirty-read_read-uncommitted_01.png": {
+  "width": 821,
+  "height": 1756,
+  "adv": 10.0
+ },
+ "dirty-read_read-uncommitted_01_T1.png": {
+  "width": 821,
+  "height": 1011,
+  "adv": 10.0
+ },
+ "dirty-read_read-uncommitted_01_T2.png": {
+  "width": 821,
+  "height": 745,
+  "adv": 10.0
+ },
+ "dirty-read_repeatable-read_01.png": {
+  "width": 662,
+  "height": 1749,
+  "adv": 8.0
+ },
+ "dirty-read_repeatable-read_01_T1.png": {
+  "width": 662,
+  "height": 983,
+  "adv": 8.0
+ },
+ "dirty-read_repeatable-read_01_T2.png": {
+  "width": 662,
+  "height": 766,
+  "adv": 8.0
+ },
+ "dirty-read_serializable_01.png": {
+  "width": 662,
+  "height": 1353,
+  "adv": 8.0
+ },
+ "dirty-read_serializable_01_T1.png": {
+  "width": 662,
+  "height": 640,
+  "adv": 8.0
+ },
+ "dirty-read_serializable_01_T2.png": {
+  "width": 662,
+  "height": 713,
+  "adv": 8.0
+ },
+ "dirty-read_serializable_02.png": {
+  "width": 662,
+  "height": 1749,
+  "adv": 8.0
+ },
+ "dirty-read_serializable_02_T1.png": {
+  "width": 662,
+  "height": 983,
+  "adv": 8.0
+ },
+ "dirty-read_serializable_02_T2.png": {
+  "width": 662,
+  "height": 766,
+  "adv": 8.0
+ },
+ "lock-experiments_read-committed_01.png": {
+  "width": 741,
+  "height": 1374,
+  "adv": 9.0
+ },
+ "lock-experiments_read-committed_01_T1.png": {
+  "width": 741,
+  "height": 839,
+  "adv": 9.0
+ },
+ "lock-experiments_read-committed_01_T2.png": {
+  "width": 741,
+  "height": 535,
+  "adv": 9.0
+ },
+ "lock-experiments_read-committed_02.png": {
+  "width": 741,
+  "height": 1564,
+  "adv": 9.0
+ },
+ "lock-experiments_read-committed_02_T1.png": {
+  "width": 741,
+  "height": 896,
+  "adv": 9.0
+ },
+ "lock-experiments_read-committed_02_T2.png": {
+  "width": 741,
+  "height": 668,
+  "adv": 9.0
+ },
+ "lock-experiments_read-committed_03.png": {
+  "width": 741,
+  "height": 1374,
+  "adv": 9.0
+ },
+ "lock-experiments_read-committed_03_T1.png": {
+  "width": 741,
+  "height": 687,
+  "adv": 9.0
+ },
+ "lock-experiments_read-committed_03_T2.png": {
+  "width": 741,
+  "height": 687,
+  "adv": 9.0
+ },
+ "lock-experiments_read-committed_04.png": {
+  "width": 793,
+  "height": 1697,
+  "adv": 9.0
+ },
+ "lock-experiments_read-committed_04_T1.png": {
+  "width": 793,
+  "height": 972,
+  "adv": 9.0
+ },
+ "lock-experiments_read-committed_04_T2.png": {
+  "width": 793,
+  "height": 725,
+  "adv": 9.0
+ },
+ "lock-experiments_read-uncommitted_01.png": {
+  "width": 741,
+  "height": 1609,
+  "adv": 9.0
+ },
+ "lock-experiments_read-uncommitted_01_T1.png": {
+  "width": 741,
+  "height": 497,
+  "adv": 9.0
+ },
+ "lock-experiments_read-uncommitted_01_T2.png": {
+  "width": 741,
+  "height": 611,
+  "adv": 9.0
+ },
+ "lock-experiments_read-uncommitted_01_T3.png": {
+  "width": 741,
+  "height": 501,
+  "adv": 9.0
+ },
+ "lock-experiments_read-uncommitted_02.png": {
+  "width": 741,
+  "height": 1680,
+  "adv": 9.0
+ },
+ "lock-experiments_read-uncommitted_02_T1.png": {
+  "width": 741,
+  "height": 508,
+  "adv": 9.0
+ },
+ "lock-experiments_read-uncommitted_02_T2.png": {
+  "width": 741,
+  "height": 668,
+  "adv": 9.0
+ },
+ "lock-experiments_read-uncommitted_02_T3.png": {
+  "width": 741,
+  "height": 504,
+  "adv": 9.0
+ },
+ "lock-experiments_repeatable-read_01.png": {
+  "width": 935,
+  "height": 1688,
+  "adv": 9.0
+ },
+ "lock-experiments_repeatable-read_01_T1.png": {
+  "width": 935,
+  "height": 1020,
+  "adv": 9.0
+ },
+ "lock-experiments_repeatable-read_01_T2.png": {
+  "width": 935,
+  "height": 668,
+  "adv": 9.0
+ },
+ "lock-experiments_repeatable-read_02.png": {
+  "width": 935,
+  "height": 1430,
+  "adv": 9.0
+ },
+ "lock-experiments_repeatable-read_02_T1.png": {
+  "width": 935,
+  "height": 877,
+  "adv": 9.0
+ },
+ "lock-experiments_repeatable-read_02_T2.png": {
+  "width": 935,
+  "height": 553,
+  "adv": 9.0
+ },
+ "lock-experiments_repeatable-read_03.png": {
+  "width": 935,
+  "height": 1602,
+  "adv": 9.0
+ },
+ "lock-experiments_repeatable-read_03_T1.png": {
+  "width": 935,
+  "height": 934,
+  "adv": 9.0
+ },
+ "lock-experiments_repeatable-read_03_T2.png": {
+  "width": 935,
+  "height": 668,
+  "adv": 9.0
+ },
+ "lock-experiments_repeatable-read_04.png": {
+  "width": 935,
+  "height": 1373,
+  "adv": 9.0
+ },
+ "lock-experiments_repeatable-read_04_T1.png": {
+  "width": 935,
+  "height": 725,
+  "adv": 9.0
+ },
+ "lock-experiments_repeatable-read_04_T2.png": {
+  "width": 935,
+  "height": 648,
+  "adv": 9.0
+ },
+ "lock-experiments_repeatable-read_05.png": {
+  "width": 935,
+  "height": 1735,
+  "adv": 9.0
+ },
+ "lock-experiments_repeatable-read_05_T1.png": {
+  "width": 935,
+  "height": 972,
+  "adv": 9.0
+ },
+ "lock-experiments_repeatable-read_05_T2.png": {
+  "width": 935,
+  "height": 763,
+  "adv": 9.0
+ },
+ "lock-experiments_serializable_01.png": {
+  "width": 935,
+  "height": 1259,
+  "adv": 9.0
+ },
+ "lock-experiments_serializable_01_T1.png": {
+  "width": 935,
+  "height": 706,
+  "adv": 9.0
+ },
+ "lock-experiments_serializable_01_T2.png": {
+  "width": 935,
+  "height": 553,
+  "adv": 9.0
+ },
+ "lock-experiments_serializable_02.png": {
+  "width": 935,
+  "height": 1602,
+  "adv": 9.0
+ },
+ "lock-experiments_serializable_02_T1.png": {
+  "width": 935,
+  "height": 934,
+  "adv": 9.0
+ },
+ "lock-experiments_serializable_02_T2.png": {
+  "width": 935,
+  "height": 668,
+  "adv": 9.0
+ },
+ "lock-experiments_serializable_03.png": {
+  "width": 741,
+  "height": 1260,
+  "adv": 9.0
+ },
+ "lock-experiments_serializable_03_T1.png": {
+  "width": 741,
+  "height": 725,
+  "adv": 9.0
+ },
+ "lock-experiments_serializable_03_T2.png": {
+  "width": 741,
+  "height": 535,
+  "adv": 9.0
+ },
+ "lock-experiments_serializable_04.png": {
+  "width": 741,
+  "height": 1526,
+  "adv": 9.0
+ },
+ "lock-experiments_serializable_04_T1.png": {
+  "width": 741,
+  "height": 782,
+  "adv": 9.0
+ },
+ "lock-experiments_serializable_04_T2.png": {
+  "width": 741,
+  "height": 744,
+  "adv": 9.0
+ },
+ "non-repeatable-read_read-committed_01.png": {
+  "width": 925,
+  "height": 2362,
+  "adv": 13.0
+ },
+ "non-repeatable-read_read-committed_01_T1.png": {
+  "width": 925,
+  "height": 1183,
+  "adv": 13.0
+ },
+ "non-repeatable-read_read-committed_01_T2.png": {
+  "width": 925,
+  "height": 1179,
+  "adv": 13.0
+ },
+ "non-repeatable-read_read-uncommitted_01.png": {
+  "width": 925,
+  "height": 2362,
+  "adv": 13.0
+ },
+ "non-repeatable-read_read-uncommitted_01_T1.png": {
+  "width": 925,
+  "height": 1183,
+  "adv": 13.0
+ },
+ "non-repeatable-read_read-uncommitted_01_T2.png": {
+  "width": 925,
+  "height": 1179,
+  "adv": 13.0
+ },
+ "non-repeatable-read_repeatable-read_01.png": {
+  "width": 925,
+  "height": 2362,
+  "adv": 13.0
+ },
+ "non-repeatable-read_repeatable-read_01_T1.png": {
+  "width": 925,
+  "height": 1183,
+  "adv": 13.0
+ },
+ "non-repeatable-read_repeatable-read_01_T2.png": {
+  "width": 925,
+  "height": 1179,
+  "adv": 13.0
+ },
+ "non-repeatable-read_serializable_01.png": {
+  "width": 925,
+  "height": 2362,
+  "adv": 13.0
+ },
+ "non-repeatable-read_serializable_01_T1.png": {
+  "width": 925,
+  "height": 1183,
+  "adv": 13.0
+ },
+ "non-repeatable-read_serializable_01_T2.png": {
+  "width": 925,
+  "height": 1179,
+  "adv": 13.0
+ },
+ "phantom-read_read-committed_01.png": {
+  "width": 1087,
+  "height": 2520,
+  "adv": 14.0
+ },
+ "phantom-read_read-committed_01_T1.png": {
+  "width": 1087,
+  "height": 1395,
+  "adv": 14.0
+ },
+ "phantom-read_read-committed_01_T2.png": {
+  "width": 1087,
+  "height": 1125,
+  "adv": 14.0
+ },
+ "phantom-read_read-uncommitted_01.png": {
+  "width": 1075,
+  "height": 2776,
+  "adv": 12.0
+ },
+ "phantom-read_read-uncommitted_01_T1.png": {
+  "width": 1075,
+  "height": 1392,
+  "adv": 12.0
+ },
+ "phantom-read_read-uncommitted_01_T2.png": {
+  "width": 1075,
+  "height": 1384,
+  "adv": 12.0
+ },
+ "phantom-read_repeatable-read_01.png": {
+  "width": 1089,
+  "height": 2760,
+  "adv": 12.0
+ },
+ "phantom-read_repeatable-read_01_T1.png": {
+  "width": 1089,
+  "height": 1365,
+  "adv": 12.0
+ },
+ "phantom-read_repeatable-read_01_T2.png": {
+  "width": 1089,
+  "height": 1395,
+  "adv": 12.0
+ },
+ "phantom-read_serializable_01.png": {
+  "width": 1075,
+  "height": 2644,
+  "adv": 14.0
+ },
+ "phantom-read_serializable_01_T1.png": {
+  "width": 1075,
+  "height": 1260,
+  "adv": 14.0
+ },
+ "phantom-read_serializable_01_T2.png": {
+  "width": 1075,
+  "height": 1384,
+  "adv": 14.0
+ }
+}

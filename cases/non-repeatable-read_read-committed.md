@@ -35,11 +35,11 @@ If T2 were to view the payment amount, and T1 were to update the amount, then T2
 
 ## Result
 
-- What T1 saw: At time 4, `amount = 100.00`. At time 6, the amount is still the same since the change was not yet committed. At time 8, `amount = 90.00`.
-- What T2 saw: At time 5, `amount = 100.00` was changed to `amount = 90.00`.
+- What T1 saw: its `UPDATE` at time 5 changed `amount` from `100.00` to `90.00` (1 row changed), and it committed at time 7.
+- What T2 saw: `100.00` at time 4, still `100.00` at time 6 (T1's change was not yet committed), then `90.00` at time 8 after T1 committed.
 - Anomaly occurred? (yes / no): Yes
 - Matched prediction? (yes / no, and why): Yes, since the value would change as soon as the commit happens in `READ-COMMITTED` level.
 
 ## Screenshots
 
-![T1 step 2](../screenshots/non-repeatable-read_read-commited.png)
+![T1 updates amount to 90.0 and commits; T2 reads 100.00, 100.00, then 90.00 after T1 commits](../screenshots/non-repeatable-read_read-committed_01.png)

@@ -26,20 +26,21 @@ Karl Deejay Q. Omandac
 | 1    | `SET SESSION TRANSACTION ISOLATION LEVEL SERIALIZABLE;` | `SET SESSION TRANSACTION ISOLATION LEVEL SERIALIZABLE;` |
 | 2 | `SELECT @@transaction_isolation;` | `SELECT @@transaction_isolation;` |
 | 3    | `START TRANSACTION;` | `START TRANSACTION;` |
-| 4    |    | `SELECT amount FROM payment WHERE payment_id = 1;` |
-| 5 | `UPDATE payment SET amount = 90.0 WHERE payment_id = 1;` |  |
-| 6    |    | `SELECT amount FROM payment WHERE payment_id = 1;` |
-| 7    | `COMMIT;` |  |
-| 8    |    | `SELECT amount FROM payment WHERE payment_id = 1;` |
-| 9    |    | `COMMIT;` |
+| 4    |    | `SELECT amount FROM payment WHERE payment_id = 1;` -> 100.00 |
+| 5 | `UPDATE payment SET amount = 90.0 WHERE payment_id = 1;` -> blocked, waiting for T2's lock |  |
+| 6    |    | `SELECT amount FROM payment WHERE payment_id = 1;` -> 100.00 |
+| 7    |    | `SELECT amount FROM payment WHERE payment_id = 1;` -> 100.00 |
+| 8    |    | `COMMIT;` (lock released) |
+| 9    | the `UPDATE` from time 5 completes -> 1 row affected (after 11.49 sec) |  |
+| 10   | `COMMIT;` |  |
 
 ## Result
 
-- What T1 saw: From times 3 to 8, `amount = 100.00`.
-- What T2 saw: At time 5, `amount = 100.00` was changed to `amount = 90.00`.
+- What T1 saw: it only updates. Its `UPDATE` at time 5 was blocked until T2 committed (11.49 sec), then changed `amount` from `100.00` to `90.00` (1 row affected), and T1 committed at time 10.
+- What T2 saw: `100.00` at times 4, 6 and 7. T2 was never blocked.
 - Anomaly occurred? (yes / no): No
-- Matched prediction? (yes / no, and why): Yes, since T2 ran its operation first, T1 was forced to wait for T2 to finish before running.
+- Matched prediction? (yes / no, and why): Yes. T2 ran its first operation first, so T1 was forced to wait for T2 to finish before its `UPDATE` could run. The cost is the wait: T1 waited 11.49 sec for T2.
 
 ## Screenshots
 
-![T1 step 2](../screenshots/non-repeatable-read_serializable.png)
+![T1's UPDATE waits 11.49 sec for T2 to commit; T2 reads 100.00 every time](../screenshots/non-repeatable-read_serializable_01.png)

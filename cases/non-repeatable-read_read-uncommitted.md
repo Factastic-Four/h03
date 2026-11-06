@@ -35,11 +35,11 @@ If T2 were to view the payment amount, and T1 were to update the amount, then T2
 
 ## Result
 
-- What T1 saw: At time 4, `amount = 100.00`. After time 5, `amount = 90.00`, even before `COMMIT` was executed
-- What T2 saw: At time 5, `amount = 100.00` was changed to `amount = 90.00`.
+- What T1 saw: its `UPDATE` at time 5 changed `amount` from `100.00` to `90.00` (1 row changed), and it committed at time 7.
+- What T2 saw: `100.00` at time 4, then `90.00` at time 6 (T1's `UPDATE` was not yet committed), and `90.00` again at time 8.
 - Anomaly occurred? (yes / no): Yes
-- Matched prediction? (yes / no, and why): Yes, since the level of isolation was `READ-UNCOMMITED`, then everyone will be able to see the change, even if the one changing it has yet to commit it for everyone to see.
+- Matched prediction? (yes / no, and why): Yes, since the level of isolation was `READ-UNCOMMITTED`, then everyone will be able to see the change, even if the one changing it has yet to commit it for everyone to see.
 
 ## Screenshots
 
-![T1 step 2](../screenshots/non-repeatable-read_read-uncommited.png)
+![T1 updates amount to 90.0 and commits; T2 reads 100.00, then 90.00 before and after T1 commits](../screenshots/non-repeatable-read_read-uncommitted_01.png)

@@ -6,7 +6,7 @@ Nathan P. Trinidad
 
 ## Starting data
 
-`payment` table (MySQL 8.0.46, InnoDB), reset with `sql/reset.sql` before EACH run. It holds 10 rows
+`payment` table (MySQL 8.0.46, InnoDB), reset with `sql/reset.sql` before Run 1 only (Run 2 was not reset, see below). It holds 10 rows
 (`payment_id` 1 to 10). The rows with `amount < 100` are `payment_id = 6` (75.00) and
 `payment_id = 10` (50.00). `payment_id = 8` (customer 4, `amount = 200.00`) is an unrelated row
 outside that range. `payment_id = 11` does not exist yet.
@@ -57,7 +57,7 @@ outside that range. `payment_id = 11` does not exist yet.
 
 ## Run 2: Cost of the table lock on an unrelated read
 
-Reset with `sql/reset.sql` before this run.
+`sql/reset.sql` was NOT run before this run. `payment_id = 11` (75.00), inserted in Run 1, is still in the table, so 3 rows have `amount < 100` (ids 6, 10, 11).
 
 ### Interleaving
 
@@ -65,7 +65,7 @@ Reset with `sql/reset.sql` before this run.
 |------|----|----|
 | 1 | `SET SESSION TRANSACTION ISOLATION LEVEL SERIALIZABLE;` | `SET SESSION TRANSACTION ISOLATION LEVEL SERIALIZABLE;` |
 | 2 | `LOCK TABLES payment WRITE;` | `START TRANSACTION;` |
-| 3 | `SELECT payment_id, amount FROM payment WHERE amount < 100;` -> 2 rows (ids 6, 10) | |
+| 3 | `SELECT payment_id, amount FROM payment WHERE amount < 100;` -> 3 rows (ids 6, 10, 11) | |
 | 4 | | `SELECT amount FROM payment WHERE payment_id = 8;` -> blocked, waiting for T1's table lock |
 | 5 | `UNLOCK TABLES;` | |
 | 6 | | the `SELECT` from time 4 completes -> 200.00 (after 25.08 sec) |
@@ -73,10 +73,10 @@ Reset with `sql/reset.sql` before this run.
 
 ### Result
 
-- What T1 saw: 2 rows at time 3.
+- What T1 saw: 3 rows at time 3 (ids 6, 10, 11; row 11 is left over from Run 1).
 - What T2 saw: a plain read of a row that has nothing to do with T1's range waited 25.08 sec for the unlock.
 - Anomaly occurred? (yes / no): No, but the table lock blocked work that caused no anomaly.
-- Matched prediction? (yes / no, and why): Yes. In the baseline `phantom_read_ser` case, T1's range lock only made T2's insert into the range wait; reads of other rows were not blocked. `LOCK TABLES ... WRITE` blocks every reader and writer, so it serializes the whole table.
+- Matched prediction? (yes / no, and why): Yes. In the baseline `phantom-read_serializable` case, T1's range lock only made T2's insert into the range wait; reads of other rows were not blocked. `LOCK TABLES ... WRITE` blocks every reader and writer, so it serializes the whole table.
 - Note: T2 was waiting on a table metadata lock, governed by `lock_wait_timeout` (default 1 year), not InnoDB's 50 sec row lock timeout. T2 would have waited indefinitely if T1 never unlocked.
 
 ### Screenshots

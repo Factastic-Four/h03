@@ -19,7 +19,9 @@ T2's `UPDATE` blocks until T1 commits, because T1's `FOR UPDATE` holds an exclus
 - Isolation level T2: READ COMMITTED
 - Set the level BEFORE `START TRANSACTION` in both sessions.
 
-## Interleaving
+## Run 1: Exclusive lock with FOR UPDATE
+
+### Interleaving
 
 | Time | T1 | T2 |
 |------|----|----|
@@ -32,14 +34,14 @@ T2's `UPDATE` blocks until T1 commits, because T1's `FOR UPDATE` holds an exclus
 | 7 | | the `UPDATE` from time 4 completes -> 1 row affected (after 31.67 sec) |
 | 8 | | `COMMIT;` |
 
-## Result
+### Result
 
 - What T1 saw: `100.00` at time 3 and `100.00` at time 5. Both reads matched.
 - What T2 saw: its `UPDATE` did not return until T1 committed (31.67 sec), then changed 1 row.
 - Anomaly occurred? (yes / no): No. T1 held an exclusive lock on payment 1 from time 3 until its commit, so T2 could not change the row between T1's two reads.
 - Matched prediction? (yes / no, and why): Yes. The baseline `READ COMMITTED` case showed the reader's second read returning the new value. The lock removes that anomaly by making the writer wait. The cost is that T2 was stalled for 31.67 sec, and had T1 not committed within the lock wait timeout (default 50 sec), T2 would have failed with `ERROR 1205: Lock wait timeout exceeded`.
 
-## Screenshots
+### Screenshots
 
 ![T1 locks payment 1 with FOR UPDATE and T2's UPDATE is blocked](../screenshots/lock-experiments_read-committed_01.png)
 

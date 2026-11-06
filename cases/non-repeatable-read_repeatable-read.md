@@ -17,7 +17,7 @@ Karl Deejay Q. Omandac
 - Isolation level T1: REPEATABLE READ
 - Isolation level T2: REPEATABLE READ
 - Set the level BEFORE `START TRANSACTION` in both sessions.
-- Confirm in both sessions with `SELECT @@transaction_isolation;`, which should give `REPEATABLE READ`.
+- Confirm in both sessions with `SELECT @@transaction_isolation;`, which should give `REPEATABLE-READ`.
 
 ## Interleaving
 
@@ -35,11 +35,11 @@ Karl Deejay Q. Omandac
 
 ## Result
 
-- What T1 saw: From times 3 to 8, `amount = 100.00`.
-- What T2 saw: At time 5, `amount = 100.00` was changed to `amount = 90.00`.
+- What T1 saw: its `UPDATE` at time 5 changed `amount` from `100.00` to `90.00` (1 row changed), and it committed at time 7.
+- What T2 saw: `100.00` at times 4, 6 and 8, even though T1 had committed at time 7.
 - Anomaly occurred? (yes / no): No
-- Matched prediction? (yes / no, and why): Yes, because `REPEATABLE READ` enforces T2 to finish its transaction first before it can read the update.
+- Matched prediction? (yes / no, and why): Yes. T2 reads `100.00` at time 4, and that first read sets its snapshot. T1 updates to `90.0` and commits at time 7 without waiting (nothing blocked), but T2 keeps reading `100.00` at times 6 and 8 from the same snapshot until T2 itself commits. So the non-repeatable read does not happen.
 
 ## Screenshots
 
-![T1 step 2](../screenshots/non-repeatable-read_repeatable-read.png)
+![T1 updates amount to 90.0 and commits; T2 reads 100.00 three times, even after T1 commits](../screenshots/non-repeatable-read_repeatable-read_01.png)

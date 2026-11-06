@@ -18,7 +18,7 @@ T1 blocks until T2 rolls back, then returns `100.00`. Locking reads take locks e
 - Isolation level T1: READ UNCOMMITTED 
 - Isolation level T2: READ UNCOMMITTED 
 - Isolation level T3: READ UNCOMMITTED
-- Set the level BEFORE `START TRANSACTION` in both sessions.
+- Set the level BEFORE `START TRANSACTION` in all three sessions.
 
 ## Interleaving
 
