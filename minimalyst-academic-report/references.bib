@@ -1,4 +1,52 @@
-% Add one entry per source. Cite in the report with @key.
+@manual{mysql-deadlocks,
+  title        = {MySQL 8.0 Reference Manual: Deadlocks in InnoDB},
+  author       = {{Oracle Corporation}},
+  year         = {2026},
+  url          = {https://dev.mysql.com/doc/refman/8.0/en/innodb-deadlocks.html},
+}
+
+@manual{mysql-deadlock-handling,
+  title        = {MySQL 8.0 Reference Manual: How to Minimize and Handle Deadlocks},
+  author       = {{Oracle Corporation}},
+  year         = {2026},
+  url          = {https://dev.mysql.com/doc/refman/8.0/en/innodb-deadlocks-handling.html},
+}
+
+@manual{mysql-locking,
+  title        = {MySQL 8.0 Reference Manual: InnoDB Locking},
+  author       = {{Oracle Corporation}},
+  year         = {2026},
+  url          = {https://dev.mysql.com/doc/refman/8.0/en/innodb-locking.html},
+}
+
+@manual{mysql-lock-wait-timeout,
+  title        = {MySQL 8.0 Reference Manual: {innodb\_lock\_wait\_timeout}},
+  author       = {{Oracle Corporation}},
+  year         = {2026},
+  url          = {https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_lock_wait_timeout},
+}
+
+@manual{mysql-lock-tables,
+  author = {{Oracle Corporation}},
+  title  = {MySQL 8.0 Reference Manual: LOCK TABLES and UNLOCK TABLES Statements},
+  year   = {2026}, % verify
+  url    = {https://dev.mysql.com/doc/refman/8.0/en/lock-tables.html},
+}
+
+@manual{mysql-locking-reads,
+  title        = {MySQL 8.0 Reference Manual: Locking Reads},
+  author       = {{Oracle Corporation}},
+  year         = {2026},
+  url          = {https://dev.mysql.com/doc/refman/8.0/en/innodb-locking-reads.html},
+}
+
+@manual{mysql-lock-wait-timeout-mdl,
+  author = {{Oracle Corporation}},
+  title  = {MySQL 8.0 Reference Manual: Server System Variables (lock_wait_timeout)},
+  year   = {2026}, % verify
+  url    = {https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_lock_wait_timeout},
+}
+
 @manual{mysql-isolation,
   title        = {MySQL 8.0 Reference Manual: Transaction Isolation Levels},
   author       = {{Oracle Corporation}},
@@ -9,47 +57,6 @@
 % verify: mysql-isolation year (page is versioned 8.0; "2026" assumed). Entries below were added by the group;
 % every "% verify" comment must be checked (year, author name, exact slide title) before submission.
 
-% verify: year
-@manual{mysql-locking,
-  title        = {MySQL 8.0 Reference Manual: InnoDB Locking},
-  author       = {{Oracle Corporation}},
-  year         = {2026},
-  url          = {https://dev.mysql.com/doc/refman/8.0/en/innodb-locking.html},
-}
-
-% verify: year
-@manual{mysql-locking-reads,
-  title        = {MySQL 8.0 Reference Manual: Locking Reads},
-  author       = {{Oracle Corporation}},
-  year         = {2026},
-  url          = {https://dev.mysql.com/doc/refman/8.0/en/innodb-locking-reads.html},
-}
-
-% verify: year
-@manual{mysql-deadlocks,
-  title        = {MySQL 8.0 Reference Manual: Deadlocks in InnoDB},
-  author       = {{Oracle Corporation}},
-  year         = {2026},
-  url          = {https://dev.mysql.com/doc/refman/8.0/en/innodb-deadlocks.html},
-}
-
-% verify: year
-@manual{mysql-deadlock-handling,
-  title        = {MySQL 8.0 Reference Manual: How to Minimize and Handle Deadlocks},
-  author       = {{Oracle Corporation}},
-  year         = {2026},
-  url          = {https://dev.mysql.com/doc/refman/8.0/en/innodb-deadlocks-handling.html},
-}
-
-% verify: year; the option is documented under InnoDB startup options and system variables
-@manual{mysql-lock-wait-timeout,
-  title        = {MySQL 8.0 Reference Manual: {innodb\_lock\_wait\_timeout}},
-  author       = {{Oracle Corporation}},
-  year         = {2026},
-  url          = {https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_lock_wait_timeout},
-}
-
-% verify: year
 @manual{sakila-payment,
   title        = {Sakila Sample Database: The payment Table},
   author       = {{Oracle Corporation}},
@@ -57,7 +64,6 @@
   url          = {https://dev.mysql.com/doc/sakila/en/sakila-structure-tables-payment.html},
 }
 
-% verify: author's first name, year (2026 assumed), exact slide deck title
 @manual{slides-05,
   title        = {05 - Transactions},
   author       = {Syliongka},
@@ -66,7 +72,6 @@
   publisher    = {De La Salle University},
 }
 
-% verify: author's first name, year (2026 assumed), exact slide deck title
 @manual{slides-06,
   title        = {Slides 06 - Concurrency and Isolation Levels},
   author       = {Syliongka},

@@ -39,7 +39,7 @@ before the run. `payment_id = 11` does not exist yet.
 
 ## Result
 
-- What T1 saw: From time 4-6 only 2 rows exist. On row 8 an additional row is in the table. Namely `payment_id = 11`
+- What T1 saw: From time 4-6 only 2 rows exist. At time 8 an additional row appears in the table, namely `payment_id = 11`.
 - What T2 saw: Nothing special. Transaction was committed.
 - Anomaly occurred? (yes / no): Yes
 - Matched prediction? (yes / no, and why): Yes, the phantom read occurred after T2 committed. Time 6 shows that it was not visible yet because T2 hasn't committed.

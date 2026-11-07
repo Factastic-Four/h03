@@ -37,10 +37,10 @@ T1 will see T2's insertion of the row `payment_id = 11` regardless if it is unco
 
 #sec[Result]
 
-- What T1 saw: T1 saw 2 rows at time 4 but saw 3 from time 6 to 8 after T2 did transaction and haven't committed  at time 5.
+- What T1 saw: T1 saw 2 rows at time 4, then 3 rows from time 6 onward, because T2 had inserted row 11 but not yet committed.
 - What T2 saw: Nothing special. Transaction was committed, but table was affected even before that.
 - Anomaly occurred? (yes \/ no): Yes
-- Matched prediction? (yes \/ no, and why): Yes, phantom read occurred right after T2 did the insert and had not committed at time 5, just as predicted because of the nature of Read Uncommitted
+- Matched prediction? (yes \/ no, and why): Yes. READ UNCOMMITTED lets a transaction see rows that other transactions have not committed, so T1 saw the new row 11 before T2 committed, as predicted.
 
 #screenshots(
   ("phantom-read_read-uncommitted_01", [T1 got the phantom read immediately after T2 performed the transaction before committing.], (T1: 451.778pt)),
@@ -79,7 +79,7 @@ T1 will  see `payment_id = 11` after T2 commits the insertion of the row. This i
 
 #sec[Result]
 
-- What T1 saw: From time 4-6 only 2 rows exist. On row 8 an additional row is in the table. Namely `payment_id = 11`
+- What T1 saw: From time 4 to 6 only 2 rows exist. At time 8 an additional row appears in the table, namely `payment_id = 11`.
 - What T2 saw: Nothing special. Transaction was committed.
 - Anomaly occurred? (yes \/ no): Yes
 - Matched prediction? (yes \/ no, and why): Yes, the phantom read occurred after T2 committed. Time 6 shows that it was not visible yet because T2 hasn't committed.

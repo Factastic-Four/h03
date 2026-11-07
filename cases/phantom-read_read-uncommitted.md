@@ -40,10 +40,10 @@ T1 will see T2's insertion of the row `payment_id = 11` regardless if it is unco
 
 ## Result
 
-- What T1 saw: T1 saw 2 rows at time 4 but saw 3 from time 6 to 8 after T2 did transaction and haven't committed  at time 5.
+- What T1 saw: T1 saw 2 rows at time 4, then 3 rows from time 6 onward, because T2 had inserted row 11 but not yet committed.
 - What T2 saw: Nothing special. Transaction was committed, but table was affected even before that.
 - Anomaly occurred? (yes / no): Yes
-- Matched prediction? (yes / no, and why): Yes, phantom read occurred right after T2 did the insert and had not committed at time 5, just as predicted because of the nature of Read Uncommitted
+- Matched prediction? (yes / no, and why): Yes. READ UNCOMMITTED lets a transaction see rows that other transactions have not committed, so T1 saw the new row 11 before T2 committed, as predicted.
 
 ## Screenshots
 

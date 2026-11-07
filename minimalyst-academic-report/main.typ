@@ -24,7 +24,8 @@
 #show: house-style
 #import "sections/summary.typ": summary-rows, summary-notes
 #for k in (<mysql-deadlocks>, <mysql-deadlock-handling>, <mysql-locking>, <mysql-lock-wait-timeout>,
-  <mysql-locking-reads>, <mysql-isolation>, <sakila-payment>, <slides-05>, <slides-06>) { cite(k, form: none) }
+  <mysql-lock-tables>, <mysql-locking-reads>, <mysql-lock-wait-timeout-mdl>, <mysql-isolation>,
+  <sakila-payment>, <slides-05>, <slides-06>) { cite(k, form: none) }
 
 = Introduction
 
@@ -96,54 +97,60 @@ The matrix is filled only from the "Anomaly occurred?" line of each baseline cas
 
 = Insights
 
-*Consistency versus waiting.* The matrix shows the trade-off directly. At READ UNCOMMITTED all
-three anomalies occurred. At READ COMMITTED the dirty read was prevented but the non-repeatable
-read and the phantom read still occurred. At REPEATABLE READ and SERIALIZABLE none occurred in our
-runs, but they got there differently: REPEATABLE READ never made a session wait in the baseline
-cases, while at SERIALIZABLE one session waited in every baseline case (48.53 sec for the dirty
-read, 11.49 sec for the non-repeatable read and 17.48 sec for the phantom read). In our manual
-runs the length of each wait was set by when we typed the next command, so these numbers show that
-a wait occurs, not how long a lock takes in general @mysql-isolation.
+*Why the DBMS lets the developer choose.* A stronger isolation level gives fewer anomalies and 
+more consistent reads, but it costs concurrency: sessions have to wait on locks, and a wait can 
+end in a timeout. Our results show this directly. READ UNCOMMITTED allowed all three anomalies 
+and nothing ever waited, while SERIALIZABLE prevented all three but one session waited in every 
+baseline case (48.53 sec for the dirty read, 11.49 sec for the non-repeatable read and 17.48 sec 
+for the phantom read). These waits depended on when we typed the next command, so they show that 
+a wait happens, not how long it lasts in general @mysql-isolation. No single level fits every 
+application. A payment or inventory update needs strict reads, because a dirty or stale read 
+means wrong money or stock. A dashboard or an approximate count can accept a slightly stale value, 
+and waiting would only slow it down. Since only the developer knows what the application can 
+tolerate, the DBMS leaves the choice to the developer.
 
-*Snapshot reads versus locking reads at REPEATABLE READ.* Textbook REPEATABLE READ still allows
-phantoms @slides-06, but in InnoDB the phantom baseline case showed none: T1 read the same 2 rows
-at times 4, 6 and 8 even after T2 committed, because its plain `SELECT`s used the snapshot taken at
-its first read. The third row only appeared at time 10, after T1 had committed and the next read
-took a new snapshot. The REPEATABLE READ lock experiment (Run 1) showed the limit of this: inside
-one transaction, a plain `SELECT` returned 2 rows while a `SELECT ... FOR UPDATE` returned 3,
-because a locking read ignores the snapshot and reads the latest committed data
-@mysql-locking-reads @mysql-isolation. So at REPEATABLE READ a transaction can see two different
-result sets for the same range if it mixes plain and locking reads.
+*How this affects application development.* The developer picks the level per session or per 
+transaction and must keep transactions short, because locks are held until commit and other writers 
+wait. The application must also handle waiting, lock wait timeouts (`ERROR 1205`, default 50 sec 
+@mysql-lock-wait-timeout) and deadlocks (`ERROR 1213`). On a timeout or a deadlock, the whole 
+transaction should be retried @mysql-deadlock-handling. We saw a deadlock in the READ COMMITTED 
+lock experiment (Run 2): both sessions took `FOR SHARE` on the same row and then tried to `UPDATE` 
+it, so InnoDB rolled back T2's entire transaction with `ERROR 1213` and T1 then finished 
+@mysql-deadlocks. We did not trigger `ERROR 1205` in any run.
 
-*What locks cost, and the index effect.* Locks removed anomalies by making the other session wait:
-in the READ COMMITTED experiment `FOR UPDATE` kept T1's two reads equal at the price of a 31.67 sec
-wait for T2's `UPDATE`. How many sessions get blocked depends on what the lock covers
-@mysql-locking. In the REPEATABLE READ experiments, a range lock on the unindexed `amount` column
-blocked T2's insert of a row inside the range (26.09 sec), while a range lock on the indexed
-`customer_id` let T2's insert for customer 7 through immediately and blocked only the insert for
-customer 1 (29.49 sec). The explicit table lock in the SERIALIZABLE experiment was coarser: besides
-blocking the insert (18.52 sec), it also blocked a plain read of the unrelated row
-`payment_id = 8` for 25.08 sec, which the baseline SERIALIZABLE case did not. Finally, locks only
-protect sessions that ask for them: at READ UNCOMMITTED, T1's `FOR SHARE` waited 11.37 sec and never
-saw the uncommitted 999.00, but T3's plain `SELECT` read it.
+*What each level prevented, and snapshot reads versus locking reads.* READ UNCOMMITTED prevented 
+nothing, READ COMMITTED prevented only the dirty read, and REPEATABLE READ and SERIALIZABLE 
+prevented all three in our runs, the latter by making sessions wait. REPEATABLE READ showed no 
+phantom because T1's first read fixed a snapshot and its plain `SELECT`s kept reading from it. 
+Row 11 only appeared at time 10, after T1's `COMMIT`, when a new snapshot started. The textbook 
+allows phantoms at this level @slides-06, but InnoDB's plain `SELECT` hides them. The REPEATABLE 
+READ lock experiment (Run 1) shows the limit of this: a plain `SELECT` returned 2 rows from the 
+snapshot, while `SELECT ... FOR UPDATE` returned 3, because a locking read is a current read and 
+sees the latest committed data @mysql-locking-reads. So mixing both kinds of reads in one 
+transaction can give two different answers for the same range.
 
-*Deadlocks and lock wait timeouts.* In the READ COMMITTED experiment (Run 2), both sessions took
-a shared lock with `FOR SHARE` on the same row and then tried to `UPDATE` it. Neither could get
-the exclusive lock, and InnoDB detected the deadlock and rolled back T2 with `ERROR 1213`, after
-which T1's `UPDATE` completed @mysql-deadlocks. The 24.40 sec in the case file is the time between the two
-`UPDATE` statements in our manual run; InnoDB resolved the deadlock as soon as T2 issued its statement. T2's whole transaction was lost, so the
-application would have to retry it @mysql-deadlock-handling. We did not trigger `ERROR 1205`
-(lock wait timeout) in any run, but the longest wait we recorded (48.53 sec) is close to the
-50 sec default that the case files cite for `innodb_lock_wait_timeout` @mysql-lock-wait-timeout.
+*What locks cost.* In the READ COMMITTED experiment, `FOR UPDATE` kept T1's two reads equal, so 
+no non-repeatable read occurred, but T2's `UPDATE` waited 31.67 sec. The index mattered: with a 
+range lock on the unindexed `amount` column, T2's insert inside the range was blocked (26.09 sec). 
+We think this is because InnoDB had no index to narrow the range, so it locked more than the 
+matching rows @mysql-locking, but we only observed that the insert was blocked. With the indexed 
+`customer_id`, only the insert for customer 1 was blocked (29.49 sec) and the insert for customer 
+7 went through. The explicit table lock in the SERIALIZABLE experiment was too coarse: 
+`LOCK TABLES ... WRITE` blocked the insert (18.52 sec) and also an unrelated read of 
+`payment_id = 8` (25.08 sec). Finally, locks only protect sessions that ask for them: at READ 
+UNCOMMITTED, T1's `FOR SHARE` waited 11.37 sec, but T3's plain `SELECT` took no lock and still 
+read the uncommitted 999.00.
 
-*Practical advice from these results.* (1) Choose the weakest level whose guarantees the
-application needs: in our runs REPEATABLE READ gave the same "No" as SERIALIZABLE without any
-waiting in the baseline cases. (2) Use locking reads only where a transaction really must block
-writers, and keep those transactions short, since every other writer to the locked rows waits for
-the commit. (3) Lock through an index, so that only the intended range is locked. (4) Avoid
-`LOCK TABLES` for this purpose, since it blocked even unrelated reads. (5) Take the exclusive lock
-first (for example `FOR UPDATE` instead of `FOR SHARE` followed by `UPDATE`) and be ready to retry
-a transaction that fails with `ERROR 1213`.
+*Practical advice from these results.* (1) Use the weakest level the application can tolerate. In 
+InnoDB, REPEATABLE READ (the default) already hides phantoms from plain reads @mysql-isolation. 
+(2) Use locking reads (`FOR UPDATE` or `FOR SHARE`) only where a transaction must block writers. 
+(3) Lock through an index, so that only the rows you need are locked and unrelated writers keep 
+working. (4) Avoid `LOCK TABLES` unless it is really needed: it blocked even unrelated reads in our 
+run, it implicitly commits the open transaction @mysql-lock-tables, and a session waiting on it can 
+wait up to `lock_wait_timeout`, which defaults to one year @mysql-lock-wait-timeout-mdl. (5) Take 
+the exclusive lock first and retry after `ERROR 1213`: two sessions that each take `FOR SHARE` and 
+then try to `UPDATE` deadlock, and starting with `FOR UPDATE` avoids that.
+
 
 = References
 
@@ -171,14 +178,14 @@ During the conduct of this hands-on activity, we used [tool] to assist with the 
   #compact-table(
     columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr),
     table.header[*Task*][*Claro*][*Ranara*][*Omandac*][*Trinidad*][*Quilantang*],
-    [Setup (Docker, repository)], table.cell(colspan: 5, todo[]),
+    [Setup (Docker, repository)], [], [Owner], [], [], [],
     [Dirty read cases], [], [Owner], [], [], [],
     [Non-repeatable read cases], [], [], [Owner], [], [],
     [Phantom read cases], [Owner], [], [], [], [],
     [Lock experiments], [], [], [], [Owner], [],
-    [Report assembly], [], [], [], [], [Owner],
-    [Slides and script], table.cell(colspan: 5, todo[]),
-    [Proofreading], table.cell(colspan: 5, todo[]),
-    [AI used (how)], table.cell(colspan: 5, todo[]),
+    [Report assembly], [], [Owner], [], [], [],
+    [Slides and script], [], [], [], [], [Owner],
+    [Proofreading], [Owner], [Owner], [Owner], [Owner], [Owner],
+    [AI used (how)], [], [], [], [], [],
   )
 ]
