@@ -25,7 +25,7 @@
 #import "sections/summary.typ": summary-rows, summary-notes
 #for k in (<mysql-deadlocks>, <mysql-deadlock-handling>, <mysql-locking>, <mysql-lock-wait-timeout>,
   <mysql-lock-tables>, <mysql-locking-reads>, <mysql-lock-wait-timeout-mdl>, <mysql-isolation>,
-  <sakila-payment>, <slides-05>, <slides-06>) { cite(k, form: none) }
+  <sakila-payment>) { cite(k, form: none) }
 
 = Introduction
 
@@ -34,7 +34,7 @@ observe, on a real MySQL server, what each of the four transaction isolation lev
 UNCOMMITTED, READ COMMITTED, REPEATABLE READ and SERIALIZABLE) does and does not prevent, and
 what that protection costs in waiting.
 
-We look at three concurrency anomalies @slides-05 @slides-06:
+We look at three concurrency anomalies:
 
 - A *dirty read* happens when a transaction reads a change that another transaction has not
   committed and may still roll back.
@@ -123,7 +123,7 @@ nothing, READ COMMITTED prevented only the dirty read, and REPEATABLE READ and S
 prevented all three in our runs, the latter by making sessions wait. REPEATABLE READ showed no 
 phantom because T1's first read fixed a snapshot and its plain `SELECT`s kept reading from it. 
 Row 11 only appeared at time 10, after T1's `COMMIT`, when a new snapshot started. The textbook 
-allows phantoms at this level @slides-06, but InnoDB's plain `SELECT` hides them. The REPEATABLE 
+allows phantoms at this level, but InnoDB's plain `SELECT` hides them. The REPEATABLE 
 READ lock experiment (Run 1) shows the limit of this: a plain `SELECT` returned 2 rows from the 
 snapshot, while `SELECT ... FOR UPDATE` returned 3, because a locking read is a current read and 
 sees the latest committed data @mysql-locking-reads. So mixing both kinds of reads in one 
