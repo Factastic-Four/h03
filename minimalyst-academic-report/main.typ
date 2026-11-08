@@ -158,9 +158,11 @@ then try to `UPDATE` deadlock, and starting with `FOR UPDATE` avoids that.
 
 = Declaration of Generative AI Use
 
-During the conduct of this hands-on activity, we used [tool] to assist with the following tasks:
+During the conduct of this hands-on activity, we used Gemini 4 Argon to assist with the following tasks:
 
-- [task]
+- generating synthetic data that match the schema
+- generating a template to better organize our findings during experimentation
+- assist in troubleshooting docker setup bug and dependency issues
 
 #v(1em)
 #no-indent[*Statement of Accountability*]
@@ -186,6 +188,5 @@ During the conduct of this hands-on activity, we used [tool] to assist with the 
     [Report assembly], [], [Owner], [], [], [],
     [Slides and script], [], [], [], [], [Owner],
     [Proofreading], [Owner], [Owner], [Owner], [Owner], [Owner],
-    [AI used (how)], [], [], [], [], [],
   )
 ]
