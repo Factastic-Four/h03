@@ -1,3 +1,5 @@
 *.sql text=auto eol=lf
 *.md  text=auto eol=lf
 *.yml text=auto eol=lf
+*.typ linguist-detectable=false
+*.tex linguist-detectable=false
